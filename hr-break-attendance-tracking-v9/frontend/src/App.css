@@ -16301,6 +16301,20 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
       linear-gradient(180deg, #120610 0%, #1a0b18 42%, #241018 100%);
   }
 
+  .portal-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: url("/gta6-wallpaper-desktop.jpg") center / cover no-repeat;
+    opacity: 0.72;
+  }
+
+  .portal-shell > .login-aurora .login-aurora__orb {
+    opacity: 1;
+  }
+
   .portal-shell > .login-aurora .login-aurora__orb--green {
     background: #ff2d86;
   }
