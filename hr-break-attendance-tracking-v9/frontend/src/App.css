@@ -16639,6 +16639,65 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     color: #fff8fb;
     border-color: rgba(255, 255, 255, 0.28);
   }
+
+  .portal-shell .portal-employee-dialog .portal-break-actions {
+    position: relative;
+    display: block;
+    min-height: 31rem;
+  }
+
+  .portal-shell .portal-employee-dialog .portal-break-action-wrap {
+    position: absolute;
+    bottom: 0.2rem;
+    width: 18.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.4rem;
+  }
+
+  .portal-shell .portal-employee-dialog .portal-break-action-wrap:first-child {
+    left: 0.15rem;
+  }
+
+  .portal-shell .portal-employee-dialog .portal-break-action-wrap:last-child {
+    right: 0.15rem;
+  }
+
+  .portal-shell .portal-employee-dialog .portal-break-action-slot {
+    display: contents;
+  }
+
+  .portal-shell .portal-employee-dialog .portal-break-remaining,
+  .portal-shell .portal-employee-dialog .portal-break-remaining--meal,
+  .portal-shell .portal-employee-dialog .portal-break-remaining--comfort {
+    position: static;
+    top: auto;
+    right: auto;
+    left: auto;
+    order: 1;
+    transform: none;
+    align-items: center;
+    text-align: center;
+  }
+
+  .portal-shell .portal-employee-dialog .portal-break-used {
+    order: 2;
+    text-align: center;
+  }
+
+  .portal-shell .portal-employee-dialog .portal-break-action {
+    order: 3;
+    width: 18.5rem;
+    max-width: 100%;
+    font-size: 1.55rem;
+    padding: 1rem;
+  }
+
+  .portal-shell .portal-employee-dialog .portal-break-action__type {
+    font-size: 2.55rem;
+  }
 }
 
 @keyframes gta-header-glow {
