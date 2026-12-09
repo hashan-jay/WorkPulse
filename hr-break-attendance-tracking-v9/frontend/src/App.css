@@ -16698,8 +16698,8 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
 
   .portal-shell .portal-employee-dialog .portal-break-action-wrap {
     position: absolute;
-    bottom: 0.2rem;
-    width: 18.5rem;
+    bottom: -0.15rem;
+    width: 20.25rem;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -16708,11 +16708,11 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
   }
 
   .portal-shell .portal-employee-dialog .portal-break-action-wrap:first-child {
-    left: 0.15rem;
+    left: -0.45rem;
   }
 
   .portal-shell .portal-employee-dialog .portal-break-action-wrap:last-child {
-    right: 0.15rem;
+    right: -0.45rem;
   }
 
   .portal-shell .portal-employee-dialog .portal-break-action-slot {
@@ -16740,14 +16740,14 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
 
   .portal-shell .portal-employee-dialog .portal-break-action {
     order: 3;
-    width: 18.5rem;
+    width: 20.25rem;
     max-width: 100%;
-    font-size: 1.55rem;
+    font-size: 1.68rem;
     padding: 1rem;
   }
 
   .portal-shell .portal-employee-dialog .portal-break-action__type {
-    font-size: 2.55rem;
+    font-size: 2.75rem;
   }
 
   .portal-shell .portal-employee-dialog .portal-break-action-wrap:first-child .portal-break-action--start,
