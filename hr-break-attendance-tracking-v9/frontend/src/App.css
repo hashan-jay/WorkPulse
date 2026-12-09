@@ -16691,6 +16691,7 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
 
   .portal-shell .portal-employee-dialog .portal-break-actions {
     position: relative;
+    z-index: 3;
     display: block;
     min-height: 31rem;
   }

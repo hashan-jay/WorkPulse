@@ -281,7 +281,8 @@ function PortalEmployeeDialog({
                 <button
                   type="button"
                   className={`portal-break-action ${meal.onThisBreak ? 'portal-break-action--end' : 'portal-break-action--start'}`}
-                  disabled={busy || apiOnline === false || meal.disabled}
+                  disabled={busy || apiOnline === false}
+                  aria-disabled={meal.disabled || undefined}
                   title={meal.reason || undefined}
                   onClick={() => onToggle(BREAK_TYPES.MEAL)}
                 >
@@ -300,7 +301,8 @@ function PortalEmployeeDialog({
                 <button
                   type="button"
                   className={`portal-break-action ${comfort.onThisBreak ? 'portal-break-action--end' : 'portal-break-action--start'}`}
-                  disabled={busy || apiOnline === false || comfort.disabled}
+                  disabled={busy || apiOnline === false}
+                  aria-disabled={comfort.disabled || undefined}
                   title={comfort.reason || undefined}
                   onClick={() => onToggle(BREAK_TYPES.COMFORT)}
                 >
