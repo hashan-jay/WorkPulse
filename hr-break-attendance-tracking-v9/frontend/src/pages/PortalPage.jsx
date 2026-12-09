@@ -188,8 +188,9 @@ function breakButtonState(employee, breakType, startLimit) {
 
 function BreakStatusCell({ employee, breakType }) {
   const fields = typeFields(employee, breakType);
+  const busted = fields.status === 'EXCEEDED BREAK TIME LIMIT';
   return (
-    <div className="portal-break-status">
+    <div className={`portal-break-status${busted ? ' is-busted' : ''}`}>
       <StatusBadge status={fields.status} color={fields.statusColor} />
       <span className={fields.isOnThisBreak ? 'is-live-total' : ''}>
         {fields.totalDisplay}

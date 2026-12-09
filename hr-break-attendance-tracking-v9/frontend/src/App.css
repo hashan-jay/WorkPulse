@@ -17053,6 +17053,18 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     background: rgba(255, 225, 74, 0.12);
     color: #ffe14a;
   }
+
+  .portal-shell .portal-break-status.is-busted .status-badge {
+    font-size: 0;
+  }
+
+  .portal-shell .portal-break-status.is-busted .status-badge::after {
+    content: "BUSTED";
+    font-size: 0.78rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+  }
 }
 
 @keyframes gta-header-glow {
