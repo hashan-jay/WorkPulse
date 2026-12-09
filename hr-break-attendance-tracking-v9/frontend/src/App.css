@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Pricedown";
+  src: url("/fonts/pricedown-bl.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 .app-shell {
   display: grid;
   grid-template-columns: 300px 1fr;
@@ -16742,12 +16750,27 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     order: 3;
     width: 20.25rem;
     max-width: 100%;
-    font-size: 1.68rem;
     padding: 1rem;
+    font-family: "Pricedown", "Syne", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: 0.01em;
+    line-height: 0.9;
+  }
+
+  .portal-shell .portal-employee-dialog .portal-break-action__verb,
+  .portal-shell .portal-employee-dialog .portal-break-action__noun,
+  .portal-shell .portal-employee-dialog .portal-break-action__type {
+    font-family: "Pricedown", "Syne", sans-serif;
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: 0.01em;
+    line-height: 0.9;
   }
 
   .portal-shell .portal-employee-dialog .portal-break-action__type {
-    font-size: 2.75rem;
+    font-size: 2.35rem;
   }
 
   .portal-shell .portal-employee-dialog .portal-break-action-wrap:first-child .portal-break-action--start,
