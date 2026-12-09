@@ -16643,6 +16643,52 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     border-color: rgba(255, 255, 255, 0.28);
   }
 
+  .portal-shell .portal-employee-dialog .portal-employee-dialog__head {
+    border-bottom-color: transparent;
+  }
+
+  .portal-shell .portal-employee-dialog .portal-detail-card {
+    position: absolute;
+    top: 0.65rem;
+    left: 0.65rem;
+    right: 0.65rem;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: max-content max-content minmax(3rem, 1fr) max-content;
+    align-items: stretch;
+    gap: 0.5rem;
+    width: auto;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .portal-shell .portal-employee-dialog .portal-detail-field {
+    border: 1px solid rgba(0, 229, 255, 0.22);
+    border-radius: 1rem;
+    background: rgba(8, 4, 16, 0.55);
+    padding: 0.5rem 0.8rem;
+  }
+
+  .portal-shell .portal-employee-dialog .portal-employee-dialog__body {
+    position: static;
+  }
+
+  .portal-shell .portal-employee-dialog .portal-detail-field:nth-child(1) {
+    position: static;
+    grid-column: 1;
+  }
+
+  .portal-shell .portal-employee-dialog .portal-detail-field:nth-child(2) {
+    display: none;
+  }
+
+  .portal-shell .portal-employee-dialog .portal-detail-field:nth-child(3) { grid-column: 2; }
+  .portal-shell .portal-employee-dialog .portal-detail-field:nth-child(4) { grid-column: 4; }
+
   .portal-shell .portal-employee-dialog .portal-break-actions {
     position: relative;
     display: block;
