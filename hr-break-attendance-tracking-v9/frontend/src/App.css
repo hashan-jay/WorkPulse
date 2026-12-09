@@ -16698,7 +16698,7 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
 
   .portal-shell .portal-employee-dialog .portal-break-action-wrap {
     position: absolute;
-    bottom: -0.15rem;
+    bottom: 1.85rem;
     width: 20.25rem;
     display: flex;
     flex-direction: column;
@@ -16708,11 +16708,11 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
   }
 
   .portal-shell .portal-employee-dialog .portal-break-action-wrap:first-child {
-    left: -0.45rem;
+    left: 1.85rem;
   }
 
   .portal-shell .portal-employee-dialog .portal-break-action-wrap:last-child {
-    right: -0.45rem;
+    right: 1.85rem;
   }
 
   .portal-shell .portal-employee-dialog .portal-break-action-slot {
