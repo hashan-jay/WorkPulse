@@ -226,6 +226,17 @@ function PortalEmployeeDialog({
         aria-modal="true"
         aria-labelledby="portal-employee-dialog-title"
       >
+        <video
+          className="portal-employee-dialog__video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        >
+          <source src="/gta6-popup-motion.mp4" type="video/mp4" media="(min-width: 981px)" />
+        </video>
         <DialogWeather mode={String(board?.portalWeather || 'rain').toLowerCase()} />
         <header className="portal-employee-dialog__head">
           <div className="portal-employee-dialog__title">
@@ -280,7 +291,7 @@ function PortalEmployeeDialog({
                 </span>
                 <button
                   type="button"
-                  className={`portal-break-action ${meal.onThisBreak ? 'portal-break-action--end' : 'portal-break-action--start'}`}
+                  className={`portal-break-action ${meal.onThisBreak ? 'portal-break-action--end' : 'portal-break-action--start'}${mealLeft === 0 && !meal.onThisBreak ? ' is-wasted' : ''}`}
                   disabled={busy || apiOnline === false}
                   aria-disabled={meal.disabled || undefined}
                   title={meal.reason || undefined}
@@ -289,6 +300,7 @@ function PortalEmployeeDialog({
                   <span className="portal-break-action__verb">{meal.onThisBreak ? 'END' : 'START'}</span>
                   <span className="portal-break-action__type">MEAL</span>
                   <span className="portal-break-action__noun">BREAK</span>
+                  <span className="portal-break-action__wasted">WASTED</span>
                 </button>
               </div>
               <p className={`portal-break-used${meal.onThisBreak ? ' is-live' : ''}`}>
@@ -300,7 +312,7 @@ function PortalEmployeeDialog({
               <div className="portal-break-action-slot">
                 <button
                   type="button"
-                  className={`portal-break-action ${comfort.onThisBreak ? 'portal-break-action--end' : 'portal-break-action--start'}`}
+                  className={`portal-break-action ${comfort.onThisBreak ? 'portal-break-action--end' : 'portal-break-action--start'}${comfortLeft === 0 && !comfort.onThisBreak ? ' is-wasted' : ''}`}
                   disabled={busy || apiOnline === false}
                   aria-disabled={comfort.disabled || undefined}
                   title={comfort.reason || undefined}
@@ -309,6 +321,7 @@ function PortalEmployeeDialog({
                   <span className="portal-break-action__verb">{comfort.onThisBreak ? 'END' : 'START'}</span>
                   <span className="portal-break-action__type">COMFORT</span>
                   <span className="portal-break-action__noun">BREAK</span>
+                  <span className="portal-break-action__wasted">WASTED</span>
                 </button>
                 <span
                   className="portal-break-remaining portal-break-remaining--comfort"
