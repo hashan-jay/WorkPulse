@@ -16942,6 +16942,119 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
   }
 }
 
+@media (min-width: 981px) {
+  html:has(.portal-shell) .toast,
+  html[data-theme="dark"]:has(.portal-shell) .toast {
+    border-radius: 1.05rem;
+    border: 1px solid rgba(255, 45, 134, 0.55);
+    background:
+      linear-gradient(115deg, rgba(255, 45, 134, 0.22), transparent 34%),
+      linear-gradient(180deg, rgba(42, 12, 32, 0.96), rgba(14, 6, 16, 0.94));
+    box-shadow:
+      0 0 0 1px rgba(255, 225, 74, 0.16),
+      0 16px 36px rgba(40, 0, 24, 0.55);
+    color: #fff8fb;
+  }
+
+  html:has(.portal-shell) .toast::before,
+  html[data-theme="dark"]:has(.portal-shell) .toast::before {
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255, 45, 134, 0.2), transparent 28%);
+  }
+
+  html:has(.portal-shell) .toast:hover,
+  html:has(.portal-shell) .toast:focus-within,
+  html[data-theme="dark"]:has(.portal-shell) .toast:hover,
+  html[data-theme="dark"]:has(.portal-shell) .toast:focus-within {
+    box-shadow:
+      0 0 0 1px rgba(255, 225, 74, 0.28),
+      0 18px 40px rgba(70, 0, 36, 0.5);
+  }
+
+  html:has(.portal-shell) .toast__grip,
+  html[data-theme="dark"]:has(.portal-shell) .toast__grip {
+    background: rgba(255, 225, 74, 0.7);
+  }
+
+  html:has(.portal-shell) .toast__kicker,
+  html[data-theme="dark"]:has(.portal-shell) .toast__kicker {
+    font-family: "Pricedown", "Syne", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: #ffe14a;
+    -webkit-text-stroke: 0.06em #000;
+    paint-order: stroke fill;
+  }
+
+  html:has(.portal-shell) .toast__message,
+  html[data-theme="dark"]:has(.portal-shell) .toast__message {
+    color: #fff8fb;
+    font-weight: 650;
+  }
+
+  html:has(.portal-shell) .toast__hint,
+  html[data-theme="dark"]:has(.portal-shell) .toast__hint {
+    background: rgba(255, 45, 134, 0.16);
+    color: #ffd0e4;
+  }
+
+  html:has(.portal-shell) .toast__close,
+  html[data-theme="dark"]:has(.portal-shell) .toast__close {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff8fb;
+  }
+
+  html:has(.portal-shell) .toast__close:hover,
+  html[data-theme="dark"]:has(.portal-shell) .toast__close:hover {
+    background: rgba(255, 45, 134, 0.28);
+    color: #fff;
+  }
+
+  html:has(.portal-shell) .toast__ring-track,
+  html[data-theme="dark"]:has(.portal-shell) .toast__ring-track {
+    stroke: rgba(255, 225, 74, 0.28);
+  }
+
+  html:has(.portal-shell) .toast--error,
+  html[data-theme="dark"]:has(.portal-shell) .toast--error {
+    border-color: rgba(255, 45, 134, 0.7);
+  }
+
+  html:has(.portal-shell) .toast--error .toast__icon,
+  html[data-theme="dark"]:has(.portal-shell) .toast--error .toast__icon {
+    background: rgba(255, 45, 134, 0.18);
+    color: #ff4d9a;
+  }
+
+  html:has(.portal-shell) .toast--success,
+  html[data-theme="dark"]:has(.portal-shell) .toast--success {
+    border-color: rgba(0, 229, 255, 0.55);
+  }
+
+  html:has(.portal-shell) .toast--success .toast__icon,
+  html[data-theme="dark"]:has(.portal-shell) .toast--success .toast__icon {
+    background: rgba(0, 229, 255, 0.14);
+    color: #7ef6ff;
+  }
+
+  html:has(.portal-shell) .toast--success .toast__kicker,
+  html[data-theme="dark"]:has(.portal-shell) .toast--success .toast__kicker {
+    color: #7ef6ff;
+  }
+
+  html:has(.portal-shell) .toast--info,
+  html[data-theme="dark"]:has(.portal-shell) .toast--info {
+    border-color: rgba(255, 225, 74, 0.45);
+  }
+
+  html:has(.portal-shell) .toast--info .toast__icon,
+  html[data-theme="dark"]:has(.portal-shell) .toast--info .toast__icon {
+    background: rgba(255, 225, 74, 0.12);
+    color: #ffe14a;
+  }
+}
+
 @keyframes gta-header-glow {
   0%, 100% {
     box-shadow:
