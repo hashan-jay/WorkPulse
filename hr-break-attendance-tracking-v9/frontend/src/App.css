@@ -16680,6 +16680,7 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     transform: none;
     align-items: center;
     text-align: center;
+    color: #ffe14a;
   }
 
   .portal-shell .portal-employee-dialog .portal-break-used {
