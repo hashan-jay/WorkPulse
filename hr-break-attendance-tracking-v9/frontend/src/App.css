@@ -16265,3 +16265,338 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
       0 18px 26px rgba(255, 77, 46, 0.3);
   }
 }
+
+/* Employee portal desktop only. Phone and staff console keep their own theme. */
+@media (min-width: 981px) {
+  .portal-shell,
+  html[data-theme="dark"] .portal-shell {
+    --ig-ink: #fff8fb;
+    --ig-muted: #ffd0e4;
+    --ig-line: rgba(255, 79, 163, 0.35);
+    --ig-fill: rgba(255, 255, 255, 0.06);
+    --ig-canvas: #160816;
+    --ig-card: rgba(22, 8, 22, 0.88);
+    --ig-shadow: 0 16px 36px rgba(40, 0, 24, 0.35);
+    color: #fff8fb;
+    background:
+      radial-gradient(42rem 24rem at 8% -8%, rgba(255, 45, 140, 0.34), transparent 60%),
+      radial-gradient(36rem 22rem at 100% 0%, rgba(0, 229, 255, 0.16), transparent 58%),
+      radial-gradient(50rem 28rem at 50% 110%, rgba(255, 92, 48, 0.22), transparent 55%),
+      linear-gradient(180deg, #120610 0%, #1a0b18 42%, #241018 100%);
+  }
+
+  .portal-shell > .login-aurora .login-aurora__orb--green {
+    background: #ff2d86;
+  }
+
+  .portal-shell > .login-aurora .login-aurora__orb--amber {
+    background: #00e5ff;
+  }
+
+  .portal-shell > .login-aurora .login-aurora__orb--deep {
+    background: #ff5c30;
+  }
+
+  .portal-shell .portal-employee-header,
+  .portal-shell .portal-employee-filters,
+  html[data-theme="dark"] .portal-shell .portal-employee-filters,
+  .portal-shell .portal-roster-section,
+  html[data-theme="dark"] .portal-shell .portal-roster-section {
+    color: #fff8fb;
+    background:
+      linear-gradient(180deg, rgba(36, 12, 34, 0.9), rgba(16, 6, 18, 0.78));
+    border-color: rgba(255, 79, 163, 0.42);
+    box-shadow:
+      0 0 0 1px rgba(0, 229, 255, 0.14),
+      0 16px 36px rgba(40, 0, 24, 0.38);
+  }
+
+  .portal-shell .portal-employee-header {
+    animation: gta-header-glow 6s ease-in-out infinite;
+  }
+
+  .portal-shell .portal-employee-title,
+  html[data-theme="dark"] .portal-shell .portal-employee-title {
+    color: #fff;
+    font-style: italic;
+    text-shadow: 0 0 18px rgba(255, 45, 140, 0.35);
+  }
+
+  .portal-shell .portal-employee-subtitle {
+    color: #7ef6ff;
+  }
+
+  .portal-shell .portal-employee-edition,
+  html[data-theme="dark"] .portal-shell .portal-employee-edition {
+    color: #ffe14a;
+  }
+
+  .portal-employee-header .portal-clock__time {
+    color: #fff;
+    text-shadow: 0 0 16px rgba(0, 229, 255, 0.28);
+  }
+
+  .portal-employee-header .portal-clock__date {
+    color: #ffd0e4;
+  }
+
+  .portal-shell .portal-weather-picker__button,
+  html[data-theme="dark"] .portal-shell .portal-weather-picker__button,
+  .portal-shell .tz-switch__button,
+  html[data-theme="dark"] .portal-shell .tz-switch__button,
+  .portal-shell .theme-toggle.theme-toggle--circle,
+  .portal-shell .theme-toggle.theme-toggle--circle.is-dark,
+  html[data-theme="dark"] .portal-shell .theme-toggle.theme-toggle--circle {
+    background: rgba(8, 4, 16, 0.72);
+    box-shadow: 0 0 14px rgba(0, 229, 255, 0.16);
+  }
+
+  .portal-shell .portal-weather-picker__button,
+  html[data-theme="dark"] .portal-shell .portal-weather-picker__button,
+  .portal-shell .tz-switch__button,
+  html[data-theme="dark"] .portal-shell .tz-switch__button {
+    border-color: rgba(0, 229, 255, 0.55);
+    color: #7ef6ff;
+  }
+
+  .portal-shell .theme-toggle.theme-toggle--circle,
+  .portal-shell .theme-toggle.theme-toggle--circle.is-dark,
+  html[data-theme="dark"] .portal-shell .theme-toggle.theme-toggle--circle {
+    border-color: rgba(255, 225, 74, 0.7);
+    color: #ffe14a;
+  }
+
+  .portal-shell .portal-employee-header__actions .portal-header-login.btn-primary,
+  .portal-shell .portal-employee-header__actions .portal-header-login.btn-primary:hover,
+  .portal-shell .portal-employee-header__actions .portal-header-login.btn-primary:focus-visible {
+    background-color: #ff2d86;
+    border-color: #ff8ab8;
+    color: #fff;
+    box-shadow: 0 0 16px rgba(255, 45, 140, 0.35);
+  }
+
+  .portal-shell .portal-employee-filter span,
+  html[data-theme="dark"] .portal-employee-filter span {
+    color: #7ef6ff;
+  }
+
+  .portal-shell .portal-ig-search__icon {
+    color: #7ef6ff;
+  }
+
+  .portal-shell .portal-employee-filters .portal-board__search,
+  html[data-theme="dark"] .portal-shell .portal-employee-filters .portal-board__search {
+    background-color: rgba(8, 4, 16, 0.55);
+    border-color: rgba(0, 229, 255, 0.32);
+    color: #fff8fb;
+  }
+
+  .portal-shell .portal-employee-filters .portal-board__shift,
+  html[data-theme="dark"] .portal-shell .portal-employee-filters .portal-board__shift {
+    background-color: rgba(8, 4, 16, 0.55);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237ef6ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    border-color: rgba(0, 229, 255, 0.32);
+    color: #fff8fb;
+  }
+
+  .portal-shell .portal-employee-filters .portal-board__shift:hover,
+  .portal-shell .portal-employee-filters .portal-board__search:hover,
+  .portal-shell .portal-employee-filters .portal-board__shift:focus,
+  .portal-shell .portal-employee-filters .portal-board__search:focus,
+  html[data-theme="dark"] .portal-shell .portal-employee-filters .portal-board__shift:focus,
+  html[data-theme="dark"] .portal-shell .portal-employee-filters .portal-board__search:focus {
+    border-color: #ff4d9a;
+    background-color: rgba(18, 6, 20, 0.82);
+    box-shadow: 0 0 0 3px rgba(255, 45, 140, 0.18);
+  }
+
+  .portal-shell .portal-board__search::placeholder {
+    color: rgba(255, 248, 251, 0.5);
+  }
+
+  .portal-shell .portal-menu,
+  .portal-shell .tz-switch__menu,
+  .portal-shell .portal-weather-picker__menu {
+    background: #1a0b18;
+    border-color: rgba(255, 79, 163, 0.4);
+    box-shadow: 0 16px 36px rgba(40, 0, 24, 0.45);
+  }
+
+  .portal-shell .portal-menu button,
+  .portal-shell .tz-switch__menu button {
+    color: #fff8fb;
+  }
+
+  .portal-shell .portal-menu button.is-active,
+  .portal-shell .tz-switch__menu button.is-active {
+    background: #ff2d86;
+    color: #fff;
+  }
+
+  .portal-shell .portal-roster-section__head h2,
+  html[data-theme="dark"] .portal-roster-section__head h2 {
+    color: #fff;
+    font-style: italic;
+  }
+
+  .portal-shell .portal-roster-limits span,
+  html[data-theme="dark"] .portal-shell .portal-roster-limits span {
+    background: rgba(8, 4, 16, 0.45);
+    color: #ffd0e4;
+  }
+
+  .portal-shell .portal-roster-limits span:first-child {
+    border-color: rgba(255, 45, 140, 0.55);
+    color: #ff8ab8;
+  }
+
+  .portal-shell .portal-roster-limits span:last-child {
+    border-color: rgba(0, 229, 255, 0.5);
+    color: #7ef6ff;
+  }
+
+  .portal-shell .portal-roster-limits strong,
+  html[data-theme="dark"] .portal-roster-section__head p,
+  html[data-theme="dark"] .portal-roster-section__head p strong {
+    color: #fff;
+  }
+
+  .portal-shell .portal-header-stat,
+  html[data-theme="dark"] .portal-header-stat {
+    background: rgba(8, 4, 16, 0.55);
+    border-color: rgba(255, 45, 140, 0.4);
+    color: #ff8ab8;
+  }
+
+  .portal-shell .portal-header-stat--comfort,
+  html[data-theme="dark"] .portal-header-stat--comfort {
+    border-color: rgba(0, 229, 255, 0.45);
+    color: #7ef6ff;
+  }
+
+  .portal-shell .portal-board.portal-roster,
+  html[data-theme="dark"] .portal-shell .portal-board.portal-roster {
+    background: rgba(8, 4, 16, 0.55);
+    box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.16);
+  }
+
+  .portal-shell .portal-roster .portal-board__table th,
+  html[data-theme="dark"] .portal-shell .portal-roster .portal-board__table th,
+  html[data-theme="dark"] .portal-shell th,
+  html[data-theme="dark"] .portal-roster .portal-board__table th {
+    background: rgba(18, 6, 22, 0.94);
+    color: #7ef6ff;
+    border-bottom-color: rgba(255, 79, 163, 0.28);
+  }
+
+  .portal-shell .portal-roster .portal-board__table td,
+  .portal-shell .portal-roster .portal-board__table .col-name,
+  html[data-theme="dark"] .portal-shell td,
+  html[data-theme="dark"] .portal-roster .portal-board__table td {
+    color: #fff8fb;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .portal-shell .portal-roster tbody tr:hover:not(.on-break):not(.off-shift):not(.start-limit-reached):not(.on-other-break),
+  html[data-theme="dark"] .portal-shell .portal-roster tbody tr:hover:not(.on-break):not(.off-shift):not(.start-limit-reached):not(.on-other-break) {
+    background: rgba(255, 45, 140, 0.12);
+  }
+
+  .portal-shell .portal-roster tbody tr.selected:not(.on-break),
+  html[data-theme="dark"] .portal-shell .portal-roster tbody tr.selected:not(.on-break),
+  html[data-theme="dark"] .portal-shell tbody tr.selected {
+    background: rgba(255, 45, 140, 0.18);
+    box-shadow: inset 3px 0 0 #ff2d86;
+  }
+
+  .portal-shell .portal-roster tbody tr.on-break,
+  .portal-shell .portal-roster tbody tr.on-break.selected,
+  html[data-theme="dark"] .portal-shell .portal-roster tbody tr.on-break,
+  html[data-theme="dark"] .portal-shell .portal-roster tbody tr.on-break.selected,
+  html[data-theme="dark"] .portal-shell tbody tr.on-break,
+  html[data-theme="dark"] .portal-shell tbody tr.on-break.selected {
+    background: rgba(255, 92, 48, 0.18);
+    box-shadow: inset 4px 0 0 #ff4d2e;
+  }
+
+  .portal-shell .portal-roster tbody tr.on-break:hover,
+  html[data-theme="dark"] .portal-shell tbody tr.on-break:hover {
+    background: rgba(255, 92, 48, 0.28);
+  }
+
+  .portal-shell .portal-roster tbody tr.off-shift,
+  .portal-shell .portal-roster tbody tr.on-other-break,
+  .portal-shell .portal-roster tbody tr.start-limit-reached,
+  html[data-theme="dark"] .portal-shell tbody tr.off-shift,
+  html[data-theme="dark"] .portal-shell tbody tr.on-other-break,
+  html[data-theme="dark"] .portal-shell tbody tr.start-limit-reached {
+    background: rgba(8, 4, 16, 0.55);
+    color: rgba(255, 248, 251, 0.55);
+  }
+
+  .portal-shell .portal-roster td.empty,
+  .portal-shell .portal-credits,
+  .portal-shell .portal-credits span {
+    color: #ffd0e4;
+  }
+
+  .passcode-overlay {
+    background:
+      radial-gradient(60% 50% at 50% 40%, rgba(255, 45, 130, 0.16), transparent 70%),
+      rgba(8, 2, 18, 0.78);
+  }
+
+  .passcode-dialog,
+  html[data-theme="dark"] .passcode-dialog {
+    color: #fff8fb;
+    background:
+      radial-gradient(70% 46% at 50% 112%, rgba(255, 92, 48, 0.34), transparent 58%),
+      radial-gradient(42% 36% at 0% 0%, rgba(255, 45, 140, 0.28), transparent 62%),
+      linear-gradient(180deg, #160816 0%, #2a1028 100%);
+    border-color: rgba(255, 79, 163, 0.5);
+    box-shadow:
+      0 0 0 1px rgba(0, 229, 255, 0.18),
+      0 24px 56px rgba(70, 0, 40, 0.45);
+  }
+
+  .passcode-dialog h2,
+  .passcode-meta dd,
+  html[data-theme="dark"] .passcode-meta dd {
+    color: #fff;
+  }
+
+  .passcode-meta dt,
+  .passcode-dialog p,
+  html[data-theme="dark"] .passcode-dialog p {
+    color: #7ef6ff;
+  }
+
+  .passcode-meta__item {
+    background: rgba(8, 4, 16, 0.48);
+    border-color: rgba(0, 229, 255, 0.28);
+  }
+
+  .passcode-dialog .btn-ghost {
+    color: #fff8fb;
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+}
+
+@keyframes gta-header-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(0, 229, 255, 0.14),
+      0 16px 36px rgba(40, 0, 24, 0.38);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(255, 79, 163, 0.5),
+      0 16px 36px rgba(90, 0, 50, 0.42);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-shell .portal-employee-header {
+    animation: none;
+  }
+}
