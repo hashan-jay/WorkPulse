@@ -16880,6 +16880,66 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     background: radial-gradient(circle at 34% 26%, #ffd4b8 0%, #ff7a4d 46%, #d43c20 100%);
     box-shadow: inset 0 -14px 18px rgba(80, 20, 8, 0.35);
   }
+
+  .portal-shell .passcode-dialog--start:has(.passcode-type--meal) .passcode-slot.is-active,
+  html[data-theme="dark"] .portal-shell .passcode-dialog--start:has(.passcode-type--meal) .passcode-slot.is-active {
+    border-color: #ff3d8a;
+    box-shadow: 0 0 0 5px rgba(255, 61, 138, 0.2);
+  }
+
+  .portal-shell .passcode-dialog--start:has(.passcode-type--meal) .passcode-slot.is-active::after,
+  html[data-theme="dark"] .portal-shell .passcode-dialog--start:has(.passcode-type--meal) .passcode-slot.is-active::after {
+    background: #ff3d8a;
+  }
+
+  .portal-shell .passcode-dialog--start:has(.passcode-type--meal) .passcode-slot.is-filled,
+  html[data-theme="dark"] .portal-shell .passcode-dialog--start:has(.passcode-type--meal) .passcode-slot.is-filled {
+    background: #ff3d8a;
+    border-color: #ff3d8a;
+    color: #fff;
+  }
+
+  .portal-shell .passcode-dialog--start:has(.passcode-type--comfort) .passcode-slot.is-active,
+  html[data-theme="dark"] .portal-shell .passcode-dialog--start:has(.passcode-type--comfort) .passcode-slot.is-active {
+    border-color: #7a52f0;
+    box-shadow: 0 0 0 5px rgba(122, 82, 240, 0.22);
+  }
+
+  .portal-shell .passcode-dialog--start:has(.passcode-type--comfort) .passcode-slot.is-active::after,
+  html[data-theme="dark"] .portal-shell .passcode-dialog--start:has(.passcode-type--comfort) .passcode-slot.is-active::after {
+    background: #7a52f0;
+  }
+
+  .portal-shell .passcode-dialog--start:has(.passcode-type--comfort) .passcode-slot.is-filled,
+  html[data-theme="dark"] .portal-shell .passcode-dialog--start:has(.passcode-type--comfort) .passcode-slot.is-filled {
+    background: #7a52f0;
+    border-color: #7a52f0;
+    color: #fff;
+  }
+
+  .portal-shell .passcode-dialog--end .passcode-slot.is-active,
+  html[data-theme="dark"] .portal-shell .passcode-dialog--end .passcode-slot.is-active {
+    border-color: #ff6a3d;
+    box-shadow: 0 0 0 5px rgba(255, 106, 61, 0.2);
+  }
+
+  .portal-shell .passcode-dialog--end .passcode-slot.is-active::after,
+  html[data-theme="dark"] .portal-shell .passcode-dialog--end .passcode-slot.is-active::after {
+    background: #ff6a3d;
+  }
+
+  .portal-shell .passcode-dialog--end .passcode-slot.is-filled,
+  html[data-theme="dark"] .portal-shell .passcode-dialog--end .passcode-slot.is-filled {
+    background: #ff6a3d;
+    border-color: #ff6a3d;
+    color: #fff;
+  }
+
+  .portal-shell .passcode-dialog .passcode-entry.is-invalid .passcode-slot.is-filled,
+  html[data-theme="dark"] .portal-shell .passcode-dialog .passcode-entry.is-invalid .passcode-slot.is-filled {
+    background: #dc2626;
+    border-color: #dc2626;
+  }
 }
 
 @keyframes gta-header-glow {
