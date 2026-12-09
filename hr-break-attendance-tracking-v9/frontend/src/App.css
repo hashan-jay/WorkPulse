@@ -16699,6 +16699,57 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
   .portal-shell .portal-employee-dialog .portal-break-action__type {
     font-size: 2.55rem;
   }
+
+  .portal-shell .portal-employee-dialog .portal-break-action-wrap:first-child .portal-break-action--start,
+  html[data-theme="dark"] .portal-shell .portal-employee-dialog .portal-break-action-wrap:first-child .portal-break-action--start:hover:not(:disabled) {
+    background: radial-gradient(circle at 34% 28%, #ffe0ec 0%, #ff3d8a 42%, #c01058 100%);
+  }
+
+  .portal-shell .portal-employee-dialog .portal-break-action-wrap:first-child .portal-break-action--start:not(:disabled) {
+    animation: gta-meal-float-sky 3.2s ease-in-out infinite;
+  }
+
+  .portal-shell .portal-employee-dialog .portal-break-action-wrap:first-child .portal-break-action--start:hover:not(:disabled) {
+    background: radial-gradient(circle at 34% 26%, #fff0f6 0%, #ff4d96 44%, #d41464 100%);
+    box-shadow:
+      0 0 0 3px rgba(255, 255, 255, 0.55),
+      0 0 34px 12px rgba(255, 45, 130, 0.72),
+      inset 0 -14px 18px rgba(80, 0, 32, 0.35);
+  }
+
+  .portal-shell .portal-employee-dialog .portal-break-action-wrap:last-child .portal-break-action--start,
+  html[data-theme="dark"] .portal-shell .portal-employee-dialog .portal-break-action-wrap:last-child .portal-break-action--start:hover:not(:disabled) {
+    background: radial-gradient(circle at 34% 28%, #f3edff 0%, #7a52f0 44%, #3a1eb8 100%);
+  }
+
+  .portal-shell .portal-employee-dialog .portal-break-action-wrap:last-child .portal-break-action--start:not(:disabled) {
+    animation: gta-comfort-float-sky 3.2s ease-in-out infinite;
+  }
+
+  .portal-shell .portal-employee-dialog .portal-break-action-wrap:last-child .portal-break-action--start:hover:not(:disabled) {
+    background: radial-gradient(circle at 34% 26%, #faf7ff 0%, #8b66f5 46%, #4a2ad0 100%);
+    box-shadow:
+      0 0 0 3px rgba(255, 255, 255, 0.55),
+      0 0 34px 12px rgba(122, 82, 240, 0.75),
+      inset 0 -14px 18px rgba(24, 8, 70, 0.35);
+  }
+
+  .portal-shell .portal-employee-dialog .portal-break-action--end,
+  html[data-theme="dark"] .portal-shell .portal-employee-dialog .portal-break-action--end:hover:not(:disabled) {
+    background: radial-gradient(circle at 34% 28%, #ffe0c8 0%, #ff6a3d 44%, #c43218 100%);
+  }
+
+  .portal-shell .portal-employee-dialog .portal-break-action--end:not(:disabled) {
+    animation: gta-end-float-sky 2.6s ease-in-out infinite;
+  }
+
+  .portal-shell .portal-employee-dialog .portal-break-action--end:hover:not(:disabled) {
+    background: radial-gradient(circle at 34% 26%, #fff0e4 0%, #ff7a4d 46%, #d43c20 100%);
+    box-shadow:
+      0 0 0 3px rgba(255, 255, 255, 0.55),
+      0 0 34px 12px rgba(255, 106, 61, 0.72),
+      inset 0 -14px 18px rgba(80, 20, 8, 0.35);
+  }
 }
 
 @keyframes gta-header-glow {
@@ -16711,6 +16762,57 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     box-shadow:
       0 0 0 1px rgba(255, 79, 163, 0.5),
       0 16px 36px rgba(90, 0, 50, 0.42);
+  }
+}
+
+@keyframes gta-meal-float-sky {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow:
+      0 0 0 3px rgba(255, 255, 255, 0.42),
+      0 0 28px 8px rgba(255, 45, 130, 0.62),
+      inset 0 -14px 18px rgba(80, 0, 32, 0.32);
+  }
+  50% {
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 4px rgba(255, 255, 255, 0.62),
+      0 0 42px 14px rgba(255, 45, 130, 0.82),
+      inset 0 -14px 18px rgba(80, 0, 32, 0.26);
+  }
+}
+
+@keyframes gta-comfort-float-sky {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow:
+      0 0 0 3px rgba(255, 255, 255, 0.42),
+      0 0 28px 8px rgba(122, 82, 240, 0.64),
+      inset 0 -14px 18px rgba(24, 8, 70, 0.32);
+  }
+  50% {
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 4px rgba(255, 255, 255, 0.62),
+      0 0 42px 14px rgba(122, 82, 240, 0.84),
+      inset 0 -14px 18px rgba(24, 8, 70, 0.26);
+  }
+}
+
+@keyframes gta-end-float-sky {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow:
+      0 0 0 3px rgba(255, 255, 255, 0.42),
+      0 0 28px 8px rgba(255, 106, 61, 0.64),
+      inset 0 -14px 18px rgba(80, 20, 8, 0.32);
+  }
+  50% {
+    transform: translateY(-3px);
+    box-shadow:
+      0 0 0 4px rgba(255, 255, 255, 0.6),
+      0 0 40px 12px rgba(255, 106, 61, 0.82),
+      inset 0 -14px 18px rgba(80, 20, 8, 0.26);
   }
 }
 
