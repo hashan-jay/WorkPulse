@@ -679,7 +679,7 @@ export default function PortalPage() {
           <div className="portal-employee-header__brand">
             <h1 className="portal-employee-title">WorkPulse</h1>
             <span className="portal-employee-subtitle">PortCity BPO - HTSK Division</span>
-            <span className="portal-employee-edition">Employee Breaks and Attendance Tracking - <span className="portal-employee-edition__mark">GTA VI Edition</span></span>
+            <span className="portal-employee-edition"><span className="portal-employee-edition__lead">Employee Breaks and Attendance Tracking - </span><span className="portal-employee-edition__mark">GTA VI Edition</span></span>
           </div>
           <div className="portal-employee-header__actions">
             <PortalClock />

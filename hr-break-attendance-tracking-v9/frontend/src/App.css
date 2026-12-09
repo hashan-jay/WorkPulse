@@ -16409,6 +16409,10 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     color: #ffe14a;
   }
 
+  .portal-shell .portal-employee-edition__lead {
+    display: none;
+  }
+
   .portal-shell .portal-employee-edition__mark,
   html[data-theme="dark"] .portal-shell .portal-employee-edition__mark {
     font-family: "Syne", "Montserrat", sans-serif;
