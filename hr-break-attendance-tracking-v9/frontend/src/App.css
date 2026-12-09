@@ -16940,6 +16940,10 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     background: #dc2626;
     border-color: #dc2626;
   }
+
+  .portal-shell .portal-employee-dialog .portal-employee-dialog__close {
+    display: none;
+  }
 }
 
 @media (min-width: 981px) {
