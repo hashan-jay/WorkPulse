@@ -17011,11 +17011,12 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
   }
 
   html[data-theme="light"] .portal-shell::before {
-    opacity: 0;
+    opacity: 1;
+    background: url("/gta6-portal-wallpaper-light-v2.jpg") center / cover no-repeat;
   }
 
   html[data-theme="light"] .portal-shell > .login-aurora .login-aurora__orb {
-    opacity: 0.5;
+    opacity: 0;
   }
 
   html[data-theme="light"] .portal-shell > .login-aurora .login-aurora__orb--green {
@@ -17031,7 +17032,6 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
   }
 
   html[data-theme="light"] .portal-shell .portal-employee-header,
-  html[data-theme="light"] .portal-shell .portal-employee-filters,
   html[data-theme="light"] .portal-shell .portal-roster-section {
     color: #1c1917;
     background: rgba(255, 255, 255, 0.9);
@@ -17104,53 +17104,67 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     border-color: #9d174d;
   }
 
+  html[data-theme="light"] .portal-shell .portal-employee-filters {
+    color: #3b1228;
+    background:
+      linear-gradient(180deg, rgba(255, 248, 242, 0.82), rgba(255, 228, 236, 0.68));
+    border-color: rgba(255, 122, 166, 0.62);
+    box-shadow:
+      0 0 0 1px rgba(255, 196, 92, 0.55),
+      0 14px 32px rgba(120, 40, 70, 0.14);
+    backdrop-filter: blur(16px) saturate(1.35);
+  }
+
   html[data-theme="light"] .portal-shell .portal-employee-filter span {
-    color: #0f766e;
+    color: #c2410c;
   }
 
   html[data-theme="light"] .portal-shell .portal-ig-search__icon {
-    color: #78716c;
+    color: #e11d48;
   }
 
   html[data-theme="light"] .portal-shell .portal-employee-filters .portal-board__search {
-    background-color: #fff;
-    border-color: #e7e5e4;
+    background-color: rgba(255, 252, 248, 0.92);
+    border-color: rgba(255, 122, 166, 0.45);
     color: #1c1917;
   }
 
   html[data-theme="light"] .portal-shell .portal-employee-filters .portal-board__shift {
-    background-color: #fff;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-    border-color: #e7e5e4;
+    background-color: rgba(255, 252, 248, 0.92);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23e11d48' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    border-color: rgba(255, 122, 166, 0.45);
     color: #1c1917;
   }
 
   html[data-theme="light"] .portal-shell .portal-employee-filters .portal-board__shift:hover,
   html[data-theme="light"] .portal-shell .portal-employee-filters .portal-board__search:hover,
   html[data-theme="light"] .portal-shell .portal-employee-filters .portal-board__shift:focus,
-  html[data-theme="light"] .portal-shell .portal-employee-filters .portal-board__search:focus {
-    border-color: #fb7185;
+  html[data-theme="light"] .portal-shell .portal-employee-filters .portal-board__search:focus,
+  html[data-theme="light"] .portal-shell .portal-employee-filters .portal-board__shift[aria-expanded="true"] {
+    border-color: #ff4d8d;
     background-color: #fff;
-    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.16);
+    box-shadow: 0 0 0 3px rgba(255, 77, 141, 0.2);
   }
 
   html[data-theme="light"] .portal-shell .portal-employee-filters .portal-board__shift:disabled {
     color: #a8a29e;
-    background-color: #fafaf9;
-    border-color: #e7e5e4;
+    background-color: rgba(255, 247, 242, 0.7);
+    border-color: rgba(255, 196, 180, 0.45);
     box-shadow: none;
   }
 
   html[data-theme="light"] .portal-shell .portal-board__search::placeholder {
-    color: #a8a29e;
+    color: #c4a4a4;
   }
 
   html[data-theme="light"] .portal-shell .portal-menu,
   html[data-theme="light"] .portal-shell .tz-switch__menu,
   html[data-theme="light"] .portal-shell .portal-weather-picker__menu {
-    background: #fff;
-    border-color: #e7e5e4;
-    box-shadow: 0 16px 36px rgba(28, 25, 23, 0.12);
+    background: linear-gradient(180deg, #fffdfb 0%, #fff1f5 100%);
+    border-color: rgba(255, 122, 166, 0.45);
+    box-shadow:
+      0 0 0 1px rgba(255, 196, 92, 0.35),
+      0 16px 36px rgba(120, 40, 70, 0.16);
   }
 
   html[data-theme="light"] .portal-shell .portal-menu button,
@@ -17158,9 +17172,14 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     color: #1c1917;
   }
 
+  html[data-theme="light"] .portal-shell .portal-menu button:hover:not(:disabled):not(.is-active),
+  html[data-theme="light"] .portal-shell .tz-switch__menu button:hover:not(:disabled):not(.is-active) {
+    background: #ffe4ec;
+  }
+
   html[data-theme="light"] .portal-shell .portal-menu button.is-active,
   html[data-theme="light"] .portal-shell .tz-switch__menu button.is-active {
-    background: #be185d;
+    background: linear-gradient(90deg, #ff4d8d, #ff7a3d);
     color: #fff;
   }
 
@@ -17244,10 +17263,14 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     color: #a8a29e;
   }
 
-  html[data-theme="light"] .portal-shell .portal-roster td.empty,
+  html[data-theme="light"] .portal-shell .portal-roster td.empty {
+    color: #57534e;
+  }
+
   html[data-theme="light"] .portal-shell .portal-credits,
   html[data-theme="light"] .portal-shell .portal-credits span {
-    color: #57534e;
+    color: #1c1917;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
   }
 
   html[data-theme="light"] .portal-shell .passcode-overlay {
@@ -17295,6 +17318,32 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     background: rgba(255, 255, 255, 0.94);
     border-color: rgba(255, 255, 255, 0.85);
     color: #1c1917;
+  }
+
+  html[data-theme="light"] .portal-shell .portal-employee-dialog .portal-detail-label {
+    color: #57534e;
+  }
+
+  html[data-theme="light"] .portal-shell .portal-employee-dialog .portal-detail-value {
+    color: #1c1917;
+  }
+
+  html[data-theme="light"] .portal-shell .portal-employee-dialog__eyebrow {
+    color: #0f766e;
+  }
+
+  html[data-theme="light"] .portal-shell .portal-employee-dialog__head h2 {
+    color: #1c1917;
+    font-style: normal;
+    text-shadow: none;
+  }
+
+  html[data-theme="light"] .portal-shell .portal-employee-dialog {
+    animation: portal-dialog-rise 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  html[data-theme="light"] .portal-employee-overlay {
+    background: rgba(28, 25, 23, 0.38);
   }
 }
 
