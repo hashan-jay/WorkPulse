@@ -16327,6 +16327,16 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     opacity: 0.72;
   }
 
+  html[data-theme="dark"] .portal-shell::before {
+    z-index: 0;
+    opacity: 1;
+    background: url("/gta6-portal-wallpaper-night-v2.jpg") center / cover no-repeat;
+  }
+
+  html[data-theme="dark"] .portal-shell > .login-aurora {
+    z-index: -1;
+  }
+
   .portal-shell .portal-employee-dialog__video {
     display: block;
     position: absolute;
