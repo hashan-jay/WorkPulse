@@ -16432,6 +16432,10 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     display: none;
   }
 
+  .portal-shell .portal-employee-header__brand {
+    align-items: center;
+  }
+
   .portal-shell .portal-employee-edition {
     display: inline-flex;
     align-items: center;
