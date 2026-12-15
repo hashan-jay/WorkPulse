@@ -1025,6 +1025,10 @@ html[data-theme="dark"] .portal-mobile__handle {
   line-height: 1;
 }
 
+.portal-employee-edition__logo {
+  display: none;
+}
+
 .portal-employee-meta {
   margin: 0;
   font-size: 0.88rem;
@@ -16425,12 +16429,25 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
 
   .portal-shell .portal-employee-edition__mark,
   html[data-theme="dark"] .portal-shell .portal-employee-edition__mark {
-    font-family: "Syne", "Montserrat", sans-serif;
-    font-size: 1.85rem;
-    font-weight: 700;
-    font-style: italic;
-    letter-spacing: -0.04em;
-    line-height: 1;
+    display: none;
+  }
+
+  .portal-shell .portal-employee-edition {
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+  }
+
+  .portal-shell .portal-employee-edition__logo {
+    display: block;
+    height: 3.15rem;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 1px 1.5px rgba(28, 25, 23, 0.5));
+  }
+
+  html[data-theme="dark"] .portal-shell .portal-employee-edition__logo {
+    filter: drop-shadow(0 0 8px rgba(255, 61, 138, 0.4)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
   }
 
   .portal-employee-header .portal-clock__time {
