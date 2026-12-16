@@ -16445,9 +16445,9 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
 
   .portal-shell .portal-employee-edition__logo {
     display: block;
-    height: 4.4rem;
+    height: 3.55rem;
     width: auto;
-    margin-block: -0.5rem;
+    margin-block: -0.08rem;
     object-fit: contain;
     filter: drop-shadow(0 1px 1.5px rgba(28, 25, 23, 0.5));
   }
