@@ -1025,7 +1025,8 @@ html[data-theme="dark"] .portal-mobile__handle {
   line-height: 1;
 }
 
-.portal-employee-edition__logo {
+.portal-employee-edition__logo,
+.portal-employee-edition__limited {
   display: none;
 }
 
@@ -16336,9 +16337,8 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
   }
 
   html[data-theme="dark"] .portal-shell::before {
-    z-index: 0;
-    opacity: 0;
-    background: url("/gta6-portal-wallpaper-night-v2.jpg") center / cover no-repeat;
+    content: none;
+    background: none;
   }
 
   html[data-theme="dark"] .portal-shell > .portal-bg-video {
@@ -16349,11 +16349,18 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     pointer-events: none;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    contain: strict;
   }
 
-  html[data-theme="dark"] .portal-shell > .login-aurora {
-    z-index: -1;
+  html[data-theme="dark"] .portal-shell > .login-aurora,
+  html[data-theme="dark"] .portal-shell > .login-aurora .login-aurora__orb {
+    animation: none;
+    opacity: 0;
+    visibility: hidden;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -16362,7 +16369,9 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     }
 
     html[data-theme="dark"] .portal-shell::before {
+      content: "";
       opacity: 1;
+      background: url("/gta6-portal-wallpaper-night-v2.jpg") center / cover no-repeat;
     }
   }
 
@@ -16479,6 +16488,22 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
 
   html[data-theme="dark"] .portal-shell .portal-employee-edition__logo {
     filter: drop-shadow(0 0 8px rgba(255, 61, 138, 0.4)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+  }
+
+  .portal-shell .portal-employee-edition__limited {
+    display: block;
+    margin-left: 0.4rem;
+    font-family: "Pricedown", "Syne", sans-serif;
+    font-size: 1.72rem;
+    font-weight: 400;
+    letter-spacing: 0.035em;
+    line-height: 0.9;
+    white-space: nowrap;
+    background-image: linear-gradient(100deg, #2d61ce 0%, #6458c8 24%, #b653c0 50%, #fb6497 76%, #f78d5b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
   }
 
   .portal-employee-header .portal-clock__time {

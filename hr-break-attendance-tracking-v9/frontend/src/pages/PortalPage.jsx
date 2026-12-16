@@ -678,6 +678,9 @@ export default function PortalPage() {
         && desktop.matches
         && !reduce.matches;
       if (playNight) {
+        video.muted = true;
+        video.defaultPlaybackRate = 1;
+        video.playbackRate = 1;
         const pending = video.play();
         if (pending && typeof pending.catch === 'function') pending.catch(() => {});
       } else {
@@ -706,6 +709,9 @@ export default function PortalPage() {
         muted
         loop
         playsInline
+        preload="auto"
+        disablePictureInPicture
+        disableRemotePlayback
         aria-hidden="true"
       />
       <div className="login-aurora" aria-hidden="true">
@@ -722,6 +728,7 @@ export default function PortalPage() {
               <span className="portal-employee-edition__lead">Employee Breaks and Attendance Tracking - </span>
               <span className="portal-employee-edition__mark">GTA VI Edition</span>
               <img className="portal-employee-edition__logo" src="/gta-vi-logo.png" alt="Grand Theft Auto VI" />
+              <span className="portal-employee-edition__limited">Limited Edition</span>
             </span>
           </div>
           <div className="portal-employee-header__actions">
