@@ -709,7 +709,7 @@ export default function PortalPage() {
       <video
         ref={bgVideoRef}
         className="portal-bg-video"
-        src="/gta6-portal-wallpaper-night.mp4"
+        src="/gta6-portal-wallpaper-night-sharp.mp4"
         muted
         loop
         playsInline
@@ -721,7 +721,7 @@ export default function PortalPage() {
       <video
         ref={lightVideoRef}
         className="portal-bg-video portal-bg-video--light"
-        src="/gta6-portal-wallpaper-light.mp4"
+        src="/gta6-portal-wallpaper-light-sharp.mp4"
         muted
         loop
         playsInline
