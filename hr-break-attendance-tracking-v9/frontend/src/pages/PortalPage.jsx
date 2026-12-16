@@ -667,8 +667,47 @@ export default function PortalPage() {
     ? formatElapsed(remainingBreakSeconds(passcodeEmployee, passcodeFlow.breakType, passcodeLimitMinutes))
     : '—';
 
+  const bgVideoRef = useRef(null);
+  useEffect(() => {
+    const video = bgVideoRef.current;
+    if (!video) return undefined;
+    const desktop = window.matchMedia('(min-width: 981px)');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => {
+      const playNight = document.documentElement.getAttribute('data-theme') === 'dark'
+        && desktop.matches
+        && !reduce.matches;
+      if (playNight) {
+        const pending = video.play();
+        if (pending && typeof pending.catch === 'function') pending.catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+    sync();
+    desktop.addEventListener('change', sync);
+    reduce.addEventListener('change', sync);
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => {
+      desktop.removeEventListener('change', sync);
+      reduce.removeEventListener('change', sync);
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <div className="portal-shell">
+      <video
+        ref={bgVideoRef}
+        className="portal-bg-video"
+        src="/gta6-portal-wallpaper-night.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-hidden="true"
+      />
       <div className="login-aurora" aria-hidden="true">
         <span className="login-aurora__orb login-aurora__orb--green" />
         <span className="login-aurora__orb login-aurora__orb--amber" />
