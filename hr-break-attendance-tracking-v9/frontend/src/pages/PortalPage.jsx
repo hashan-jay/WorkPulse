@@ -668,16 +668,15 @@ export default function PortalPage() {
     : '—';
 
   const bgVideoRef = useRef(null);
+  const lightVideoRef = useRef(null);
   useEffect(() => {
-    const video = bgVideoRef.current;
-    if (!video) return undefined;
+    const night = bgVideoRef.current;
+    const light = lightVideoRef.current;
+    if (!night || !light) return undefined;
     const desktop = window.matchMedia('(min-width: 981px)');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => {
-      const playNight = document.documentElement.getAttribute('data-theme') === 'dark'
-        && desktop.matches
-        && !reduce.matches;
-      if (playNight) {
+    const playVideo = (video, active) => {
+      if (active) {
         video.muted = true;
         video.defaultPlaybackRate = 1;
         video.playbackRate = 1;
@@ -686,6 +685,12 @@ export default function PortalPage() {
       } else {
         video.pause();
       }
+    };
+    const sync = () => {
+      const theme = document.documentElement.getAttribute('data-theme');
+      const canPlay = desktop.matches && !reduce.matches;
+      playVideo(night, canPlay && theme === 'dark');
+      playVideo(light, canPlay && theme === 'light');
     };
     sync();
     desktop.addEventListener('change', sync);
@@ -705,11 +710,22 @@ export default function PortalPage() {
         ref={bgVideoRef}
         className="portal-bg-video"
         src="/gta6-portal-wallpaper-night.mp4"
-        autoPlay
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
+        disablePictureInPicture
+        disableRemotePlayback
+        aria-hidden="true"
+      />
+      <video
+        ref={lightVideoRef}
+        className="portal-bg-video portal-bg-video--light"
+        src="/gta6-portal-wallpaper-light.mp4"
+        muted
+        loop
+        playsInline
+        preload="metadata"
         disablePictureInPicture
         disableRemotePlayback
         aria-hidden="true"

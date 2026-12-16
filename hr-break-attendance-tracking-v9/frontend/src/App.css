@@ -16341,7 +16341,7 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     background: none;
   }
 
-  html[data-theme="dark"] .portal-shell > .portal-bg-video {
+  html[data-theme="dark"] .portal-shell > .portal-bg-video:not(.portal-bg-video--light) {
     display: block;
     position: absolute;
     inset: 0;
@@ -17094,12 +17094,42 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
   }
 
   html[data-theme="light"] .portal-shell::before {
-    opacity: 1;
-    background: url("/gta6-portal-wallpaper-light-v2.jpg") center / cover no-repeat;
+    content: none;
+    background: none;
   }
 
+  html[data-theme="light"] .portal-shell > .portal-bg-video--light {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    contain: strict;
+  }
+
+  html[data-theme="light"] .portal-shell > .login-aurora,
   html[data-theme="light"] .portal-shell > .login-aurora .login-aurora__orb {
+    animation: none;
     opacity: 0;
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-theme="light"] .portal-shell > .portal-bg-video--light {
+      display: none;
+    }
+
+    html[data-theme="light"] .portal-shell::before {
+      content: "";
+      opacity: 1;
+      background: url("/gta6-portal-wallpaper-light-v2.jpg") center / cover no-repeat;
+    }
   }
 
   html[data-theme="light"] .portal-shell > .login-aurora .login-aurora__orb--green {
