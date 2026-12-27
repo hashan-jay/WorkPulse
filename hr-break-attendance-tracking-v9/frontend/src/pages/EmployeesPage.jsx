@@ -367,12 +367,13 @@ export default function EmployeesPage() {
         shiftId,
       };
       if (editingId) {
+        const current = employees.find((emp) => emp.id === editingId);
         await api.put(`/employees/${editingId}`, {
           employeeCode: payload.employeeCode,
           fullName: payload.fullName,
           departmentId: payload.departmentId,
           shiftId: payload.shiftId,
-          hireDate: new Date().toISOString(),
+          hireDate: current?.hireDate || new Date().toISOString(),
         });
         toast.success('Employee updated.');
       } else {

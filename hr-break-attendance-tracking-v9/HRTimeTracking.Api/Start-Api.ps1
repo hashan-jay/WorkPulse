@@ -1,4 +1,4 @@
-# Clear leftover API hosts, then start a single watch instance on port 5085.
+# Clear leftover API hosts, then start a single watch instance on port 5086.
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 

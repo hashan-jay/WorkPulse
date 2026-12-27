@@ -40,17 +40,23 @@ export function getViewTimeZoneInfo() {
   return zoneById.get(activeZoneId) || zoneById.get(STORAGE_TIME_ZONE);
 }
 
-export function setActiveTimeZone() {
-  activeZoneId = STORAGE_TIME_ZONE;
+export function setActiveTimeZone(id = STORAGE_TIME_ZONE) {
+  activeZoneId = zoneById.has(id) ? id : STORAGE_TIME_ZONE;
   return activeZoneId;
 }
 
 export function readStoredZone() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved && zoneById.has(saved)) return saved;
+  } catch {
+    /* ignore */
+  }
   return STORAGE_TIME_ZONE;
 }
 
-export function persistTimeZone() {
-  const next = setActiveTimeZone();
+export function persistTimeZone(id = STORAGE_TIME_ZONE) {
+  const next = setActiveTimeZone(id);
   try {
     localStorage.setItem(STORAGE_KEY, next);
   } catch {

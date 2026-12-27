@@ -32,9 +32,13 @@ public class AttendanceController : ControllerBase
         [FromQuery] string? date = null,
         [FromQuery] int? shiftId = null)
     {
-        var day = DateOnly.TryParse(date, out var parsed)
-            ? parsed
-            : TimeDisplay.TodayLocal();
+        DateOnly? day = null;
+        if (!string.IsNullOrWhiteSpace(date))
+        {
+            day = DateOnly.TryParse(date, out var parsed)
+                ? parsed
+                : TimeDisplay.TodayLocal();
+        }
 
         var result = await _attendance.GetRosterAsync(day, shiftId is > 0 ? shiftId : null);
         if (!result.Ok || result.Data is null)

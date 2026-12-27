@@ -1,23 +1,28 @@
-import { createContext, useContext, useMemo, useState } from 'react';
-import { persistTimeZone, setActiveTimeZone, STORAGE_TIME_ZONE } from '../lib/timeZones';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { persistTimeZone, readStoredZone, setActiveTimeZone, STORAGE_TIME_ZONE } from '../lib/timeZones';
 
 const TimeZoneContext = createContext(null);
 
 export function TimeZoneProvider({ children }) {
   const [zoneId, setZoneId] = useState(() => {
-    setActiveTimeZone();
-    return STORAGE_TIME_ZONE;
+    const saved = readStoredZone();
+    setActiveTimeZone(saved);
+    return saved;
   });
+
+  const setTimeZone = useCallback((id) => {
+    const saved = persistTimeZone(id);
+    setZoneId(saved);
+  }, []);
+
+  useEffect(() => {
+    setActiveTimeZone(zoneId || STORAGE_TIME_ZONE);
+  }, [zoneId]);
 
   const value = useMemo(() => ({
     zoneId,
-    setTimeZone() {
-      const saved = persistTimeZone();
-      setZoneId(saved);
-    },
-  }), [zoneId]);
-
-  setActiveTimeZone(zoneId || STORAGE_TIME_ZONE);
+    setTimeZone,
+  }), [zoneId, setTimeZone]);
 
   return (
     <TimeZoneContext.Provider value={value}>

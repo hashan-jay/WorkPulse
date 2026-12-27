@@ -1,3 +1,4 @@
+using System.Net;
 using System.Text.Json;
 using Microsoft.Extensions.Caching.Memory;
 using StackExchange.Redis;
@@ -68,6 +69,7 @@ public sealed class AttendanceAnalyticsCache : IAttendanceAnalyticsCache, IDispo
         if (_enabled && !string.IsNullOrWhiteSpace(connection))
         {
             _options = ConfigurationOptions.Parse(connection);
+            PreferIpv4Loopback(_options);
             _options.AbortOnConnectFail = false;
             if (_options.ConnectRetry < 1)
                 _options.ConnectRetry = 1;
@@ -209,6 +211,22 @@ public sealed class AttendanceAnalyticsCache : IAttendanceAnalyticsCache, IDispo
     {
         _connectGate.Dispose();
         _redis?.Dispose();
+    }
+
+    /// <summary>
+    /// Redis on this machine listens on 127.0.0.1 only. "localhost" can resolve to ::1 first
+    /// and then fail even while Redis is running.
+    /// </summary>
+    private static void PreferIpv4Loopback(ConfigurationOptions options)
+    {
+        var endpoints = options.EndPoints.ToArray();
+        foreach (var endpoint in endpoints)
+        {
+            if (endpoint is not DnsEndPoint dns) continue;
+            if (!dns.Host.Equals("localhost", StringComparison.OrdinalIgnoreCase)) continue;
+            options.EndPoints.Remove(endpoint);
+            options.EndPoints.Add(new DnsEndPoint("127.0.0.1", dns.Port));
+        }
     }
 
     private async Task<IConnectionMultiplexer?> TryRedisAsync(CancellationToken cancellationToken)

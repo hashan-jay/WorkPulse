@@ -23,11 +23,17 @@ export const RBAC_CATEGORIES = [
   { value: 'HRAssistant', label: 'HR Assistant' },
 ];
 
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => {
+function readStoredUser() {
+  try {
     const raw = localStorage.getItem('hr_user');
     return raw ? JSON.parse(raw) : null;
-  });
+  } catch {
+    return null;
+  }
+}
+
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(() => readStoredUser());
   const [token, setToken] = useState(() => localStorage.getItem('hr_token'));
   const [loading, setLoading] = useState(() => !!localStorage.getItem('hr_token'));
 

@@ -306,7 +306,7 @@ public class EmployeeService : IEmployeeService
         entity.FullName = request.FullName.Trim();
         entity.DepartmentId = request.DepartmentId;
         entity.ShiftId = request.ShiftId;
-        entity.HireDate = request.HireDate;
+        // Hire date is set on create and is not part of the edit form.
         entity.UpdatedAt = TimeDisplay.NowLocal();
         try
         {

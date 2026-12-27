@@ -8,7 +8,7 @@ namespace HRTimeTracking.Api.Services;
 public interface IAttendanceService
 {
     Task<IReadOnlyList<ShiftDto>> GetShiftsAsync();
-    Task<(bool Ok, string? Error, AttendanceRosterDto? Data)> GetRosterAsync(DateOnly date, int? shiftId);
+    Task<(bool Ok, string? Error, AttendanceRosterDto? Data)> GetRosterAsync(DateOnly? date, int? shiftId);
     Task<(bool Ok, string? Error, AttendanceReportDto? Data)> GetReportAsync(
         DateOnly from,
         DateOnly to,
@@ -34,7 +34,7 @@ public class AttendanceService : IAttendanceService
 
     public Task<IReadOnlyList<ShiftDto>> GetShiftsAsync() => _shifts.GetAllAsync(includeInactive: false);
 
-    public async Task<(bool Ok, string? Error, AttendanceRosterDto? Data)> GetRosterAsync(DateOnly date, int? shiftId)
+    public async Task<(bool Ok, string? Error, AttendanceRosterDto? Data)> GetRosterAsync(DateOnly? date, int? shiftId)
     {
         var shift = await ResolveShiftAsync(shiftId);
         if (shift is null)
@@ -45,7 +45,10 @@ public class AttendanceService : IAttendanceService
         }
 
         var now = TimeDisplay.NowLocal();
-        var period = ShiftWindow.StartingOn(shift, date);
+        // Attendance dates are shift-start dates. After midnight, a live overnight
+        // shift still belongs to yesterday unless the caller picked a date.
+        var resolvedDate = date ?? DefaultRosterDate(shift, now);
+        var period = ShiftWindow.StartingOn(shift, resolvedDate);
         var showAbsent = AttendanceRules.ShowAbsent(period, now);
 
         var employees = await _db.Employees.AsNoTracking()
@@ -61,14 +64,14 @@ public class AttendanceService : IAttendanceService
             .ToListAsync();
 
         var employed = employees
-            .Where(e => DateOnly.FromDateTime(TimeDisplay.AsLocal(e.HireDate)) <= date)
+            .Where(e => DateOnly.FromDateTime(TimeDisplay.AsLocal(e.HireDate)) <= resolvedDate)
             .ToList();
         var employeeIds = employed.Select(e => e.Id).ToList();
 
         var sessionRows = employeeIds.Count == 0
             ? []
             : await _db.BreakSessions.AsNoTracking()
-                .Where(b => employeeIds.Contains(b.EmployeeId) && b.BreakDate == date)
+                .Where(b => employeeIds.Contains(b.EmployeeId) && b.BreakDate == resolvedDate)
                 .Select(b => new SessionRow(b.EmployeeId, b.BreakType, b.OutTime, b.InTime, b.BreakDate))
                 .ToListAsync();
 
@@ -116,7 +119,7 @@ public class AttendanceService : IAttendanceService
         }
 
         var roster = new AttendanceRosterDto(
-            date,
+            resolvedDate,
             shift.Id,
             shift.Name,
             ShiftService.BuildDisplayLabel(shift.Name, shift.StartTime, shift.EndTime, shift.SpansNextDay),
@@ -301,6 +304,12 @@ public class AttendanceService : IAttendanceService
             .OrderBy(s => s.StartTime)
             .ThenBy(s => s.Name)
             .ToListAsync();
+    }
+
+    private static DateOnly DefaultRosterDate(Shift shift, DateTime now)
+    {
+        var active = ShiftWindow.ActiveAt(shift, now);
+        return active?.StartDate ?? DateOnly.FromDateTime(TimeDisplay.AsLocal(now));
     }
 
     private async Task<Shift?> ResolveShiftAsync(int? shiftId)

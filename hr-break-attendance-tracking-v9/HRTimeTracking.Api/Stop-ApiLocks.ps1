@@ -43,7 +43,7 @@ function Stop-DotnetTree([int]$ProcessId) {
     }
 }
 
-Get-NetTCPConnection -LocalPort 5085 -State Listen -ErrorAction SilentlyContinue | ForEach-Object {
+Get-NetTCPConnection -LocalPort 5086 -State Listen -ErrorAction SilentlyContinue | ForEach-Object {
     Stop-DotnetTree $_.OwningProcess
 }
 
@@ -80,7 +80,7 @@ for ($i = 0; $i -lt 20; $i++) {
     }
 }
 
-$listening = Get-NetTCPConnection -LocalPort 5085 -State Listen -ErrorAction SilentlyContinue
+$listening = Get-NetTCPConnection -LocalPort 5086 -State Listen -ErrorAction SilentlyContinue
 $hosts = Get-CimInstance Win32_Process | Where-Object {
     $_.CommandLine -match 'HRTimeTracking\.Api\.dll' -or
     ($_.Name -eq 'dotnet.exe' -and $_.ProcessId -in @($listening.OwningProcess))
@@ -98,9 +98,9 @@ if ($listening -or $hosts -or -not $unlocked) {
     }
     Write-Host 'This usually means the API was started from an elevated or older PowerShell window.'
     Write-Host 'Close that window (Ctrl+C), or in Task Manager end the leftover dotnet.exe, then retry.'
-    Write-Host 'Do not start a second dotnet watch run while port 5085 is still in use.'
+    Write-Host 'Do not start a second dotnet watch run while port 5086 is still in use.'
     exit 1
 }
 
-Write-Host 'Port 5085 is free. You can run: .\Start-Api.ps1'
+Write-Host 'Port 5086 is free. You can run: .\Start-Api.ps1'
 exit 0

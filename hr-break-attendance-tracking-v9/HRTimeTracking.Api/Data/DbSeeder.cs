@@ -220,12 +220,14 @@ public static class DbSeeder
             db.Departments.AddRange(departments);
             await db.SaveChangesAsync();
 
+            var dayShiftId = await db.Shifts.Where(s => s.Name == "Day").Select(s => (int?)s.Id).FirstOrDefaultAsync();
+            var nightShiftId = await db.Shifts.Where(s => s.Name == "Night").Select(s => (int?)s.Id).FirstOrDefaultAsync();
             db.Employees.AddRange(
-                new Employee { EmployeeCode = "EMP001", FullName = "Aisha Fernando", DepartmentId = departments[0].Id, HireDate = TimeDisplay.NowLocal(), CreatedAt = TimeDisplay.NowLocal() },
-                new Employee { EmployeeCode = "EMP002", FullName = "Nuwan Perera", DepartmentId = departments[1].Id, HireDate = TimeDisplay.NowLocal(), CreatedAt = TimeDisplay.NowLocal() },
-                new Employee { EmployeeCode = "EMP003", FullName = "Sajith Silva", DepartmentId = departments[2].Id, HireDate = TimeDisplay.NowLocal(), CreatedAt = TimeDisplay.NowLocal() },
-                new Employee { EmployeeCode = "EMP004", FullName = "Dilani Jayasuriya", DepartmentId = departments[3].Id, HireDate = TimeDisplay.NowLocal(), CreatedAt = TimeDisplay.NowLocal() },
-                new Employee { EmployeeCode = "EMP005", FullName = "Kasun Bandara", DepartmentId = departments[2].Id, HireDate = TimeDisplay.NowLocal(), CreatedAt = TimeDisplay.NowLocal() }
+                new Employee { EmployeeCode = "EMP001", FullName = "Aisha Fernando", DepartmentId = departments[0].Id, ShiftId = dayShiftId, HireDate = TimeDisplay.NowLocal(), CreatedAt = TimeDisplay.NowLocal() },
+                new Employee { EmployeeCode = "EMP002", FullName = "Nuwan Perera", DepartmentId = departments[1].Id, ShiftId = nightShiftId, HireDate = TimeDisplay.NowLocal(), CreatedAt = TimeDisplay.NowLocal() },
+                new Employee { EmployeeCode = "EMP003", FullName = "Sajith Silva", DepartmentId = departments[2].Id, ShiftId = nightShiftId, HireDate = TimeDisplay.NowLocal(), CreatedAt = TimeDisplay.NowLocal() },
+                new Employee { EmployeeCode = "EMP004", FullName = "Dilani Jayasuriya", DepartmentId = departments[3].Id, ShiftId = dayShiftId, HireDate = TimeDisplay.NowLocal(), CreatedAt = TimeDisplay.NowLocal() },
+                new Employee { EmployeeCode = "EMP005", FullName = "Kasun Bandara", DepartmentId = departments[2].Id, ShiftId = dayShiftId, HireDate = TimeDisplay.NowLocal(), CreatedAt = TimeDisplay.NowLocal() }
             );
             await db.SaveChangesAsync();
         }

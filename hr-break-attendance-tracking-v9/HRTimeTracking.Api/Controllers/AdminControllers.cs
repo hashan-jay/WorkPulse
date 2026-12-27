@@ -205,8 +205,8 @@ public class AuditController : ControllerBase
         if (!string.IsNullOrWhiteSpace(entityType))
             query = query.Where(a => a.EntityType == entityType);
 
-        if (TryParseLocalDateRange(from, to, out var fromUtc, out var toUtcExclusive))
-            query = query.Where(a => a.CreatedAt >= fromUtc && a.CreatedAt < toUtcExclusive);
+        if (TryParseLocalDateRange(from, to, out var fromLocal, out var toLocalExclusive))
+            query = query.Where(a => a.CreatedAt >= fromLocal && a.CreatedAt < toLocalExclusive);
 
         var items = await query
             .OrderByDescending(a => a.CreatedAt)
@@ -214,7 +214,7 @@ public class AuditController : ControllerBase
             .Select(a => new AuditLogDto(a.Id, a.UserId, a.Action, a.EntityType, a.EntityId, a.Details, a.CreatedAt, a.IpAddress))
             .ToListAsync();
 
-        // Convert UTC-stored audit times to PC local for display.
+        // Stored audit times are Colombo wall-clock values.
         items = items
             .Select(a => a with { CreatedAt = TimeDisplay.FromStoredUtc(a.CreatedAt) })
             .ToList();
@@ -231,11 +231,11 @@ public class AuditController : ControllerBase
         var toDate = DateOnly.TryParse(to, out var t) ? t : fromDate;
         if (toDate < fromDate) (fromDate, toDate) = (toDate, fromDate);
 
-        var fromUtc = TimeDisplay.ColomboDateStartUtc(fromDate);
-        var toUtcExclusive = TimeDisplay.ColomboDateStartUtc(toDate.AddDays(1));
+        var fromLocal = TimeDisplay.ColomboDateStartLocal(fromDate);
+        var toLocalExclusive = TimeDisplay.ColomboDateStartLocal(toDate.AddDays(1));
 
         var logs = await _db.AuditLogs.AsNoTracking()
-            .Where(a => a.CreatedAt >= fromUtc && a.CreatedAt < toUtcExclusive)
+            .Where(a => a.CreatedAt >= fromLocal && a.CreatedAt < toLocalExclusive)
             .OrderByDescending(a => a.CreatedAt)
             .ToListAsync();
 
@@ -355,10 +355,10 @@ public class AuditController : ControllerBase
             rows));
     }
 
-    private static bool TryParseLocalDateRange(string? from, string? to, out DateTime fromUtc, out DateTime toUtcExclusive)
+    private static bool TryParseLocalDateRange(string? from, string? to, out DateTime fromLocal, out DateTime toLocalExclusive)
     {
-        fromUtc = default;
-        toUtcExclusive = default;
+        fromLocal = default;
+        toLocalExclusive = default;
 
         if (string.IsNullOrWhiteSpace(from) && string.IsNullOrWhiteSpace(to))
             return false;
@@ -369,8 +369,8 @@ public class AuditController : ControllerBase
         var toDate = DateOnly.TryParse(to, out var parsedTo) ? parsedTo : fromDate;
         if (toDate < fromDate) (fromDate, toDate) = (toDate, fromDate);
 
-        fromUtc = TimeDisplay.ColomboDateStartUtc(fromDate);
-        toUtcExclusive = TimeDisplay.ColomboDateStartUtc(toDate.AddDays(1));
+        fromLocal = TimeDisplay.ColomboDateStartLocal(fromDate);
+        toLocalExclusive = TimeDisplay.ColomboDateStartLocal(toDate.AddDays(1));
         return true;
     }
 }

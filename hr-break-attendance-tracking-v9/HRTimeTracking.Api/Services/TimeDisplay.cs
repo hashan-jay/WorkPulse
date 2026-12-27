@@ -53,6 +53,10 @@ public static class TimeDisplay
         return TimeZoneInfo.ConvertTimeToUtc(wall, Colombo);
     }
 
+    /// <summary>Colombo midnight as a stored wall-clock value. Audit rows use this clock.</summary>
+    public static DateTime ColomboDateStartLocal(DateOnly date)
+        => DateTime.SpecifyKind(date.ToDateTime(TimeOnly.MinValue), DateTimeKind.Unspecified);
+
     /// <summary>
     /// Treat Unspecified values from SQL as local wall-clock times.
     /// Convert UTC values to local. Never leave Kind ambiguous for calculations.

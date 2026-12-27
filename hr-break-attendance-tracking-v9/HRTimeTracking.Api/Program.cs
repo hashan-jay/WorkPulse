@@ -195,7 +195,31 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 app.MapHub<LiveUpdatesHub>(LiveUpdatesHub.Path);
-app.MapFallbackToFile("index.html");
+app.MapFallback(async context =>
+{
+    if (context.Request.Path.StartsWithSegments("/api")
+        || context.Request.Path.StartsWithSegments("/hubs"))
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        await context.Response.WriteAsJsonAsync(new ApiMessage("Not found."));
+        return;
+    }
+
+    var webRoot = app.Environment.WebRootPath;
+    var indexPath = Path.Combine(
+        string.IsNullOrWhiteSpace(webRoot)
+            ? Path.Combine(app.Environment.ContentRootPath, "wwwroot")
+            : webRoot,
+        "index.html");
+    if (!File.Exists(indexPath))
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return;
+    }
+
+    context.Response.ContentType = "text/html; charset=utf-8";
+    await context.Response.SendFileAsync(indexPath);
+});
 
 try
 {

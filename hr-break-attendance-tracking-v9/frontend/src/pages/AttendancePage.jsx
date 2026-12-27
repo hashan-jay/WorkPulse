@@ -30,6 +30,7 @@ export default function AttendancePage() {
   const [roster, setRoster] = useState(null);
   const [busy, setBusy] = useState(false);
   const requestRef = useRef(0);
+  const dateChosen = useRef(false);
 
   useEffect(() => {
     api.get('/attendance/shifts')
@@ -41,12 +42,17 @@ export default function AttendancePage() {
     const requestId = ++requestRef.current;
     if (!quiet) setBusy(true);
     try {
-      const params = { date };
+      const params = {};
+      if (dateChosen.current && date) params.date = date;
       if (shiftId) params.shiftId = Number(shiftId);
       const { data } = await api.get('/attendance', { params });
       if (requestId !== requestRef.current) return;
       setRoster(data);
       if (!shiftId && data?.shiftId) setShiftId(String(data.shiftId));
+      if (!dateChosen.current && data?.date) {
+        const next = String(data.date).slice(0, 10);
+        setDate((current) => (current === next ? current : next));
+      }
     } catch (err) {
       if (requestId !== requestRef.current) return;
       if (!quiet) {
@@ -86,7 +92,14 @@ export default function AttendancePage() {
       <form className="toolbar report-filters" onSubmit={(event) => { event.preventDefault(); load(); }}>
         <label>
           Shift date
-          <DateSelect label="Shift date" value={date} onChange={setDate} />
+          <DateSelect
+            label="Shift date"
+            value={date}
+            onChange={(next) => {
+              dateChosen.current = Boolean(next);
+              setDate(next || todayIso());
+            }}
+          />
         </label>
         <label>
           Shift
