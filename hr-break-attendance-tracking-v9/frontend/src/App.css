@@ -16550,6 +16550,23 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     box-shadow: 0 0 16px rgba(255, 45, 140, 0.35);
   }
 
+  html[data-theme="dark"] .portal-shell .portal-employee-header__actions .portal-header-login.btn-primary {
+    background-color: #ff2d86;
+    background-image: none;
+    border-color: #ff8ab8;
+    color: #fff;
+    box-shadow: 0 0 16px rgba(255, 45, 140, 0.35);
+  }
+
+  html[data-theme="dark"] .portal-shell .portal-employee-header__actions .portal-header-login.btn-primary:hover,
+  html[data-theme="dark"] .portal-shell .portal-employee-header__actions .portal-header-login.btn-primary:focus-visible {
+    background-color: #ff4fa3;
+    background-image: none;
+    border-color: #ffb3d4;
+    color: #fff;
+    box-shadow: 0 0 18px rgba(255, 45, 140, 0.5);
+  }
+
   .portal-shell .portal-employee-filter span,
   html[data-theme="dark"] .portal-employee-filter span {
     color: #7ef6ff;
