@@ -16545,9 +16545,7 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     background: rgba(0, 229, 255, 0.16);
     border-color: #00e5ff;
     color: #7ef6ff;
-    box-shadow:
-      0 0 0 1px rgba(0, 229, 255, 0.55),
-      0 0 16px rgba(0, 229, 255, 0.48);
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.2);
   }
 
   html[data-theme="dark"] .portal-shell .portal-employee-header__actions .portal-weather-picker__button:hover,
@@ -16555,18 +16553,14 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     background: rgba(0, 229, 255, 0.28);
     border-color: #7ef6ff;
     color: #d7fdff;
-    box-shadow:
-      0 0 0 1px rgba(126, 246, 255, 0.8),
-      0 0 20px rgba(0, 229, 255, 0.62);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.28);
   }
 
   html[data-theme="dark"] .portal-shell .portal-employee-header__actions .tz-switch__button {
     background: rgba(255, 92, 48, 0.16);
     border-color: #ff5c30;
     color: #ffb08a;
-    box-shadow:
-      0 0 0 1px rgba(255, 92, 48, 0.55),
-      0 0 16px rgba(255, 92, 48, 0.48);
+    box-shadow: 0 0 8px rgba(255, 92, 48, 0.2);
   }
 
   html[data-theme="dark"] .portal-shell .portal-employee-header__actions .tz-switch__button:hover,
@@ -16574,9 +16568,7 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     background: rgba(255, 92, 48, 0.28);
     border-color: #ffb08a;
     color: #ffd4c2;
-    box-shadow:
-      0 0 0 1px rgba(255, 176, 138, 0.8),
-      0 0 20px rgba(255, 92, 48, 0.62);
+    box-shadow: 0 0 10px rgba(255, 92, 48, 0.28);
   }
 
   html[data-theme="dark"] .portal-shell .portal-employee-header__actions .theme-toggle.theme-toggle--circle,
@@ -16584,9 +16576,7 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     background: rgba(255, 225, 74, 0.14);
     border-color: #ffe14a;
     color: #ffe14a;
-    box-shadow:
-      0 0 0 1px rgba(255, 225, 74, 0.55),
-      0 0 16px rgba(255, 225, 74, 0.48);
+    box-shadow: 0 0 8px rgba(255, 225, 74, 0.2);
   }
 
   html[data-theme="dark"] .portal-shell .portal-employee-header__actions .theme-toggle.theme-toggle--circle:hover,
@@ -16596,9 +16586,7 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     background: rgba(255, 225, 74, 0.26);
     border-color: #fff1a3;
     color: #fff6c2;
-    box-shadow:
-      0 0 0 1px rgba(255, 241, 163, 0.8),
-      0 0 20px rgba(255, 225, 74, 0.62);
+    box-shadow: 0 0 10px rgba(255, 225, 74, 0.28);
   }
 
   .portal-shell .portal-employee-header__actions .portal-header-login.btn-primary,
@@ -16615,7 +16603,7 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     background-image: none;
     border-color: #ff8ab8;
     color: #fff;
-    box-shadow: 0 0 16px rgba(255, 45, 140, 0.35);
+    box-shadow: 0 0 8px rgba(255, 45, 140, 0.18);
   }
 
   html[data-theme="dark"] .portal-shell .portal-employee-header__actions .portal-header-login.btn-primary:hover,
@@ -16624,7 +16612,7 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     background-image: none;
     border-color: #ffb3d4;
     color: #fff;
-    box-shadow: 0 0 18px rgba(255, 45, 140, 0.5);
+    box-shadow: 0 0 10px rgba(255, 45, 140, 0.24);
   }
 
   .portal-shell .portal-employee-filter span,
