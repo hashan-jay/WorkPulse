@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { apiErrorMessage } from '../api/client';
@@ -13,6 +13,43 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const bgVideoRef = useRef(null);
+  const lightVideoRef = useRef(null);
+
+  useEffect(() => {
+    const night = bgVideoRef.current;
+    const light = lightVideoRef.current;
+    if (!night || !light) return undefined;
+    const desktop = window.matchMedia('(min-width: 981px)');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const playVideo = (video, active) => {
+      if (active) {
+        video.muted = true;
+        video.defaultPlaybackRate = 1;
+        video.playbackRate = 1;
+        const pending = video.play();
+        if (pending && typeof pending.catch === 'function') pending.catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+    const sync = () => {
+      const theme = document.documentElement.getAttribute('data-theme');
+      const canPlay = desktop.matches && !reduce.matches;
+      playVideo(night, canPlay && theme === 'dark');
+      playVideo(light, canPlay && theme === 'light');
+    };
+    sync();
+    desktop.addEventListener('change', sync);
+    reduce.addEventListener('change', sync);
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => {
+      desktop.removeEventListener('change', sync);
+      reduce.removeEventListener('change', sync);
+      observer.disconnect();
+    };
+  }, []);
 
   if (!loading && isAuthenticated) return <Navigate to="/app" replace />;
 
@@ -32,6 +69,30 @@ export default function LoginPage() {
 
   return (
     <div className="app-portal login-screen login-screen--ig">
+      <video
+        ref={bgVideoRef}
+        className="login-bg-video"
+        src="/gta6-portal-wallpaper-night-sharp.mp4"
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        disablePictureInPicture
+        disableRemotePlayback
+        aria-hidden="true"
+      />
+      <video
+        ref={lightVideoRef}
+        className="login-bg-video login-bg-video--light"
+        src="/gta6-portal-wallpaper-light-sharp.mp4"
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        disablePictureInPicture
+        disableRemotePlayback
+        aria-hidden="true"
+      />
       <div className="login-aurora" aria-hidden="true">
         <span className="login-aurora__orb login-aurora__orb--green" />
         <span className="login-aurora__orb login-aurora__orb--amber" />

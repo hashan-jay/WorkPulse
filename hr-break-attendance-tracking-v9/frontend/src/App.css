@@ -17832,3 +17832,293 @@ html[data-theme="dark"] .attendance-analytics .analytics-dept {
     animation: none;
   }
 }
+
+.login-bg-video {
+  display: none;
+}
+
+/* Staff login desktop only. Phone and tablet keep the existing login theme. */
+@media (min-width: 981px) {
+  .login-screen--ig {
+    overflow: hidden;
+  }
+
+  .login-screen--ig .login-bg-video {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+  }
+
+  .login-screen--ig .login-aurora,
+  .login-screen--ig .login-aurora__orb {
+    animation: none;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  html[data-theme="dark"] .app-portal.login-screen.login-screen--ig {
+    color: #fff8fb;
+    background:
+      radial-gradient(42rem 24rem at 8% -8%, rgba(255, 45, 140, 0.34), transparent 60%),
+      radial-gradient(36rem 22rem at 100% 0%, rgba(0, 229, 255, 0.16), transparent 58%),
+      radial-gradient(50rem 28rem at 50% 110%, rgba(255, 92, 48, 0.22), transparent 55%),
+      linear-gradient(180deg, #120610 0%, #1a0b18 42%, #241018 100%);
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-bg-video:not(.login-bg-video--light) {
+    display: block;
+  }
+
+  html[data-theme="light"] .app-portal.login-screen.login-screen--ig {
+    color: #1c1917;
+    background:
+      radial-gradient(38rem 22rem at 0% -10%, rgba(251, 146, 60, 0.22), transparent 62%),
+      radial-gradient(34rem 20rem at 100% 0%, rgba(125, 211, 252, 0.32), transparent 58%),
+      radial-gradient(40rem 22rem at 50% 115%, rgba(251, 207, 232, 0.4), transparent 56%),
+      linear-gradient(180deg, #fff8f3 0%, #fffdfb 48%, #f3fbff 100%);
+  }
+
+  html[data-theme="light"] .login-screen--ig .login-bg-video--light {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .login-screen--ig .login-bg-video {
+      display: none;
+    }
+
+    html[data-theme="dark"] .login-screen--ig::before,
+    html[data-theme="light"] .login-screen--ig::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    html[data-theme="dark"] .login-screen--ig::before {
+      background-image: url("/gta6-portal-wallpaper-night-v2.jpg");
+    }
+
+    html[data-theme="light"] .login-screen--ig::before {
+      background-image: url("/gta6-portal-wallpaper-light-v2.jpg");
+    }
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-ig__card {
+    background:
+      linear-gradient(180deg, rgba(36, 12, 34, 0.9), rgba(16, 6, 18, 0.82));
+    border-color: rgba(255, 79, 163, 0.42);
+    box-shadow:
+      0 0 0 1px rgba(0, 229, 255, 0.14),
+      0 16px 36px rgba(40, 0, 24, 0.38);
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-ig__card::before {
+    background: linear-gradient(90deg, #00e5ff, #ff2d86 48%, #ff5c30);
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-ig__card--meta {
+    background: rgba(16, 6, 18, 0.78);
+    border-color: rgba(255, 79, 163, 0.35);
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-ig__wordmark,
+  html[data-theme="dark"] .login-screen--ig .login-ig__title,
+  html[data-theme="dark"] .login-screen--ig .login-ig__card--meta p {
+    color: #fff8fb;
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-ig__wordmark {
+    text-shadow: 0 0 18px rgba(255, 45, 140, 0.35);
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-ig__subbrand {
+    color: #7ef6ff;
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-hint,
+  html[data-theme="dark"] .login-screen--ig .login-form label {
+    color: #ffd0e4;
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-form label:focus-within {
+    color: #7ef6ff;
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-form input {
+    background: rgba(8, 4, 16, 0.72);
+    border-color: rgba(255, 79, 163, 0.35);
+    color: #fff8fb;
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-form input:hover {
+    border-color: rgba(0, 229, 255, 0.55);
+    background: rgba(8, 4, 16, 0.86);
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-form input:focus {
+    border-color: #ff2d86;
+    background: rgba(8, 4, 16, 0.9);
+    box-shadow: 0 0 0 4px rgba(255, 45, 140, 0.2), 0 12px 28px rgba(40, 0, 24, 0.35);
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-form .password-toggle {
+    color: #ffd0e4;
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-form .password-toggle:hover {
+    background: rgba(255, 45, 140, 0.16);
+    color: #7ef6ff;
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-ig__submit,
+  html[data-theme="dark"] .login-screen--ig .login-form .btn-primary {
+    background: linear-gradient(180deg, #ff4fa3, #ff2d86);
+    color: #fff;
+    box-shadow: 0 0 18px rgba(255, 45, 140, 0.38);
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-form .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #ff8ab8, #ff4fa3);
+    color: #fff;
+    box-shadow: 0 0 22px rgba(255, 45, 140, 0.5);
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-ig__back {
+    background: rgba(0, 229, 255, 0.1);
+    border-color: #00e5ff;
+    color: #7ef6ff;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.22);
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-ig__back:hover {
+    background: #00e5ff;
+    border-color: #7ef6ff;
+    color: #071018;
+    box-shadow: 0 0 16px rgba(0, 229, 255, 0.4);
+  }
+
+  html[data-theme="dark"] .login-screen--ig .login-theme-toggle .theme-toggle.theme-toggle--circle,
+  html[data-theme="dark"] .login-screen--ig .login-theme-toggle .theme-toggle.theme-toggle--circle.is-dark {
+    background: rgba(255, 225, 74, 0.14);
+    border-color: #ffe14a;
+    color: #ffe14a;
+    box-shadow:
+      0 0 0 1px rgba(255, 225, 74, 0.55),
+      0 0 16px rgba(255, 225, 74, 0.48);
+  }
+
+  html[data-theme="dark"] .login-screen--ig .portal-credits--page {
+    color: #ffd0e4;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+  }
+
+  html[data-theme="light"] .login-screen--ig .login-ig__card {
+    color: #1c1917;
+    background:
+      linear-gradient(180deg, rgba(255, 182, 214, 0.5) 0%, rgba(255, 77, 141, 0.26) 12%, rgba(255, 45, 140, 0.32) 100%),
+      linear-gradient(165deg, rgba(255, 138, 184, 0.3) 0%, rgba(255, 77, 141, 0.18) 52%, rgba(255, 45, 134, 0.24) 100%);
+    border-color: rgba(255, 138, 184, 0.72);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 236, 244, 0.95),
+      0 10px 30px rgba(120, 16, 64, 0.14);
+    backdrop-filter: blur(40px) saturate(1.9) brightness(1.06);
+    -webkit-backdrop-filter: blur(40px) saturate(1.9) brightness(1.06);
+  }
+
+  html[data-theme="light"] .login-screen--ig .login-ig__card::before {
+    background: linear-gradient(90deg, #38bdf8, #ff2d86 50%, #fb923c);
+  }
+
+  html[data-theme="light"] .login-screen--ig .login-ig__card--meta {
+    background: rgba(255, 255, 255, 0.42);
+    border-color: rgba(255, 138, 184, 0.55);
+  }
+
+  html[data-theme="light"] .login-screen--ig .login-ig__wordmark,
+  html[data-theme="light"] .login-screen--ig .login-ig__title,
+  html[data-theme="light"] .login-screen--ig .login-ig__card--meta p {
+    color: #3b1228;
+  }
+
+  html[data-theme="light"] .login-screen--ig .login-ig__subbrand,
+  html[data-theme="light"] .login-screen--ig .login-hint,
+  html[data-theme="light"] .login-screen--ig .login-form label {
+    color: #9d174d;
+  }
+
+  html[data-theme="light"] .login-screen--ig .login-form label:focus-within {
+    color: #be185d;
+  }
+
+  html[data-theme="light"] .login-screen--ig .login-form input {
+    background: rgba(255, 255, 255, 0.72);
+    border-color: rgba(255, 138, 184, 0.55);
+    color: #3b1228;
+  }
+
+  html[data-theme="light"] .login-screen--ig .login-form input:hover,
+  html[data-theme="light"] .login-screen--ig .login-form input:focus {
+    border-color: #be185d;
+    background: rgba(255, 255, 255, 0.9);
+  }
+
+  html[data-theme="light"] .login-screen--ig .login-form input:focus {
+    box-shadow: 0 0 0 4px rgba(190, 24, 93, 0.16), 0 10px 24px rgba(120, 16, 64, 0.1);
+  }
+
+  html[data-theme="light"] .login-screen--ig .login-form .password-toggle:hover {
+    background: rgba(255, 182, 214, 0.35);
+    color: #be185d;
+  }
+
+  html[data-theme="light"] .login-screen--ig .login-ig__submit,
+  html[data-theme="light"] .login-screen--ig .login-form .btn-primary {
+    background: linear-gradient(180deg, #db2777, #be185d);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(190, 24, 93, 0.22);
+  }
+
+  html[data-theme="light"] .login-screen--ig .login-form .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #be185d, #9d174d);
+    color: #fff;
+    box-shadow: 0 10px 22px rgba(190, 24, 93, 0.28);
+  }
+
+  html[data-theme="light"] .login-screen--ig .login-ig__back {
+    background: rgba(255, 255, 255, 0.55);
+    border-color: #99f6e4;
+    color: #0f766e;
+  }
+
+  html[data-theme="light"] .login-screen--ig .login-ig__back:hover {
+    background: #0f766e;
+    border-color: #0f766e;
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(15, 118, 110, 0.22);
+  }
+
+  html[data-theme="light"] .login-screen--ig .login-theme-toggle .theme-toggle.theme-toggle--circle,
+  html[data-theme="light"] .login-screen--ig .login-theme-toggle .theme-toggle.theme-toggle--circle.is-dark {
+    background: rgba(255, 255, 255, 0.28);
+    border-color: #fdba74;
+    color: #c2410c;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 1px 2px rgba(28, 25, 23, 0.05);
+  }
+
+  html[data-theme="light"] .login-screen--ig .portal-credits--page {
+    color: #9d174d;
+  }
+}
