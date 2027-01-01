@@ -1,5 +1,4 @@
 {
-  "dotnet.dotnetPath": "C:\\Program Files\\dotnet\\dotnet.exe",
   "dotnetAcquisitionExtension.existingDotnetPath": [
     "C:\\Program Files\\dotnet\\dotnet.exe"
   ],
